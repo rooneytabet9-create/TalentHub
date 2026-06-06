@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('enterprise_id')->nullable()->constrained('enterprises')->nullOnDelete();
             $table->string('title');
+            $table->string('name')->nullable();
             $table->string('department')->nullable();
             $table->string('location')->nullable();
             $table->string('employment_type')->nullable();
