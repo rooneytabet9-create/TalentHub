@@ -22,14 +22,10 @@ class RmsController extends Controller
             return redirect()->route('admin.enterprises');
         }
 
-        try {
-            $departments = Job::whereNotNull('department')
-                ->where('department', '<>', '')
-                ->distinct()
-                ->pluck('department');
-        } catch (\Exception $e) {
-            $departments = collect();
-        }
+        $departments = Job::whereNotNull('department')
+            ->where('department', '<>', '')
+            ->distinct()
+            ->pluck('department');
 
         $jobs = Job::with('enterprise')
             ->where('status', 'Published')
@@ -221,14 +217,12 @@ class RmsController extends Controller
 
         $interviews = $query->orderBy('created_at', 'desc')->get();
 
-        try {
-            $departments = \App\Models\Job::whereNotNull('department')
-                ->where('department', '<>', '')
-                ->distinct()
-                ->pluck('department');
-        } catch (\Exception $e) {
-            $departments = collect();
-        }
+        $departments = \App\Models\Job::whereNotNull('department')
+            ->where('department', '<>', '')
+            ->distinct()
+            ->pluck('department');
+
+        $counts = [
             'all'      => $interviews->count(),
             'pending'  => $interviews->where('status', 'pending')->count(),
             'interview'=> $interviews->where('status', 'interview')->count(),
