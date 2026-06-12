@@ -198,13 +198,30 @@
 }
 
 .button-secondary {
-  background-color: #2a2a2a;
+  background-color: #7066e0;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .button-secondary:hover {
   background-color: #3a3a3a;
+}
+
+.button-logout-confirm {
+  background-color: #dc2626 !important;
+  color: white !important;
+  padding: 0.75rem 1.5rem !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.button-logout-confirm:hover {
+  background-color: #b91c1c !important;
+  transform: translateY(-2px) !important;
 }
 
 .button-outline {
@@ -564,10 +581,6 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
-}
-
-.data-table thead {
-  background-color: #2a2a2a;
 }
 
 .data-table th {

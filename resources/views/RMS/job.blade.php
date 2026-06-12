@@ -620,31 +620,28 @@
         });
       }
 
-      // 1. Handle confirmation for quick apply form
+      // 1. Handle confirmation for apply forms
       const applyForms = document.querySelectorAll('form[action*="/apply"]');
       applyForms.forEach(form => {
-        const hasInputs = form.querySelector('textarea, input[type="file"], input[type="text"]:not([value])');
-        if (!hasInputs) {
-          form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            Swal.fire({
-              title: 'Apply for this job?',
-              text: 'Would you like to submit your application for this position?',
-              icon: 'question',
-              showCancelButton: true,
-              confirmButtonText: 'Yes, apply!',
-              cancelButtonText: 'Cancel',
-              confirmButtonColor: '#6366f1',
-              cancelButtonColor: '#4b5563',
-              background: '#ffffff',
-              color: '#1b1b1b'
-            }).then((result) => {
-              if (result.isConfirmed) {
-                form.submit();
-              }
-            });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          Swal.fire({
+            title: 'Submit application?',
+            text: 'Are you sure you want to submit your application for this position?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, submit',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#6366f1',
+            cancelButtonColor: '#4b5563',
+            background: '#ffffff',
+            color: '#1b1b1b'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              form.submit();
+            }
           });
-        }
+        });
       });
 
       // 2. Handle session alerts (success, warning, error)

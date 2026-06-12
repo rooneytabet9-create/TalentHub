@@ -781,7 +781,7 @@
             <h3 style="margin-bottom: 1rem;">Filter Postings</h3>
 
             <div class="filter-group">
-              <label for="q">Keyword / Job Title</label>
+              <label for="q">Job Title</label>
               <input type="text" name="q" id="q" placeholder="e.g. Software Engineer" value="{{ request('q') }}">
             </div>
 

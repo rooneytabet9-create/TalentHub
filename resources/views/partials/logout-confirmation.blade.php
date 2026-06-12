@@ -18,7 +18,7 @@
             cancelButtonText: 'Stay signed in',
             reverseButtons: true,
             customClass: {
-              confirmButton: 'button-primary',
+              confirmButton: 'button-logout-confirm',
               cancelButton: 'button-secondary'
             }
           }).then(function (result) {

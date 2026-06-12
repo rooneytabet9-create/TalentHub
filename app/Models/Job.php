@@ -16,6 +16,7 @@ class Job extends Model
     protected $fillable = [
         'enterprise_id',
         'title',
+        'speciality',
         'department',
         'location',
         'employment_type',

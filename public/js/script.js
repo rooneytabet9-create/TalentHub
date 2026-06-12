@@ -81,6 +81,16 @@ function renderDashboard() {
 
   document.getElementById('activity-feed').innerHTML = sample.activity.map(item => `<li>${item}</li>`).join('');
 }
+const el = document.querySelector('button.swal2-confirm.button-primary.swal2-styled');
+if (el) {
+  await setElementStyles(el, {
+    'background-color': 'red',
+    'border-color': 'red'
+  });
+  data = { success: true };
+} else {
+  data = { success: false, error: 'Element not found' };
+}
 
 function renderJobs() {
   document.getElementById('job-list').innerHTML = sample.jobs.map(job => `

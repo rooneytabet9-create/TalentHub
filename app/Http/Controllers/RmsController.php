@@ -15,11 +15,11 @@ class RmsController extends Controller
     }
 
     public function dashboard(Request $request)
-    {
+      {
         $user = auth()->user();
 
         if ($user && $user->isEnterprise()) {
-            return redirect()->route('admin.enterprises');
+            return redirect()->route('admin.enterprises.index');
         }
 
         $departments = Job::whereNotNull('department')
@@ -65,8 +65,8 @@ class RmsController extends Controller
 
         return view('RMS.dashboard', compact('jobs', 'applications', 'metrics', 'departments'));
     }
-
     public function enterpriseDashboard()
+
     {
         $user = auth()->user();
 
@@ -240,5 +240,51 @@ class RmsController extends Controller
     public function reports()
     {
         return view('RMS.reports');
+    }
+
+    public function enterpriseApplicants()
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isEnterprise()) {
+            abort(403);
+        }
+
+        if (!$user->enterprise) {
+            $user->enterprise()->create([
+                'name' => $user->name,
+                'email' => $user->email,
+                'status' => 'active',
+            ]);
+            $user->refresh();
+        }
+
+        $enterpriseId = $user->enterprise->id;
+
+        $applications = Application::with(['job.enterprise', 'developerProfile.user'])
+            ->whereHas('job', fn ($query) => $query->where('enterprise_id', $enterpriseId))
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin.enterprises.applicants', compact('applications'));
+    }
+
+    public function enterpriseInterviews()
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isEnterprise()) {
+            abort(403);
+        }
+
+        return view('admin.enterprises.interviews');
+    }
+
+    public function enterpriseReports()
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isEnterprise()) {
+            abort(403);
+        }
+
+        return view('admin.enterprises.reports');
     }
 }

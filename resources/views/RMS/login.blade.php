@@ -257,11 +257,11 @@
       <form class="auth-form" id="login-form" method="POST" action="{{ route('authenticate') }}">
         @csrf
         <div class="form-group">
-          <label>Email</label>
+          <p><b>Email</b></p>
           <input type="email" name="email" placeholder="you@example.com" value="{{ old('email') }}" required />
         </div>
         <div class="form-group">
-          <label>Password</label>
+          <p><b>Password</b></p>
           <input type="password" name="password" placeholder="Enter your password" required />
         </div>
         <div class="auth-footer-row">
